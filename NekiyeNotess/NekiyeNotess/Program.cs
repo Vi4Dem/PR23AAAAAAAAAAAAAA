@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace NekiyeNotess
 {
-    internal class Program
+    internal class Program 
     {
         static List<string> notes = new List<string>();
         static void Main(string[] args)
