@@ -19,6 +19,13 @@ namespace NekiyeNotess
                     ListNotes();
                 }
                 else if (choice == "0")
+                    Console.WriteLine($"1. Добавить заметку.");
+                Console.WriteLine($"0. Выход");
+                if (choice == "1")
+                {
+                    AddNote();
+                }
+                else if (choice == "0")
                 {
                     break;
                 }
@@ -35,6 +42,13 @@ namespace NekiyeNotess
             {
                 Console.WriteLine($"{i + 1}.{notes[i]}");
             }
+        }
+        static void AddNote()
+        {
+            Console.Write($"Введите заметку: ");
+            string note = Console.ReadLine();
+            notes.Add(note);
+            Console.WriteLine($"Заметка добавлена.");
         }
     }
 }
