@@ -10,6 +10,7 @@ namespace NekiyeNotess
         {
             while (true)
             {
+                Console.WriteLine("4. Поиск заметок");
                 Console.WriteLine("2. Показать заметки");
                 Console.WriteLine("0. Выход");
                 Console.WriteLine("Выбор");
@@ -28,6 +29,10 @@ namespace NekiyeNotess
                 else if (choice == "0")
                 {
                     break;
+                }
+                else if (choice == "4")
+                {
+                    SearchNotes();
                 }
             }
         }
@@ -49,6 +54,24 @@ namespace NekiyeNotess
             string note = Console.ReadLine();
             notes.Add(note);
             Console.WriteLine($"Заметка добавлена.");
+        }
+        static void SearchNotes()
+        {
+            Console.Write("Ввведите текст для поиска: ");
+            string query = Console.ReadLine();
+            bool found = false;
+            for (int i=  0; i < notes.Count; i++)
+            {
+                if (notes[i].ToLower().Contains(query.ToLower()))
+                {
+                    Console.WriteLine($"{i + 1}.{notes[i]}");
+                    found = true;
+                }
+            }
+            if (!found)
+            {
+                Console.WriteLine("Ничего не найдено.");
+            }
         }
     }
 }
