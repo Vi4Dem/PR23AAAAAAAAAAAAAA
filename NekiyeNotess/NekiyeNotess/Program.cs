@@ -10,7 +10,9 @@ namespace NekiyeNotess
         {
             while (true)
             {
+                Console.WriteLine("1. Добавить заметку.");
                 Console.WriteLine("2. Показать заметки");
+                Console.WriteLine("3. Удалить заметку.");
                 Console.WriteLine("0. Выход");
                 Console.WriteLine("Выбор");
                 string choice = Console.ReadLine();
@@ -19,8 +21,9 @@ namespace NekiyeNotess
                     ListNotes();
                 }
                 else if (choice == "3")
-                    Console.WriteLine($"1. Добавить заметку.");
-                Console.WriteLine($"0. Выход");
+                {
+                    DeleteNotes();
+                }    
                 if (choice == "1")
                 {
                     AddNote();
@@ -50,6 +53,24 @@ namespace NekiyeNotess
                 Console.WriteLine($"{i + 1}.{notes[i]}");
             }
             
+        }
+        static void DeleteNotes()
+        {
+            if (notes.Count == 0)
+            {
+                Console.WriteLine("Заметок нет.");
+                return;
+            }
+            Console.Write("Номер заметки для удаления: ");
+            if (int.TryParse(Console.ReadLine(), out int id) && id >= 1 && id <= notes.Count)
+            {
+                notes.RemoveAt(id-1);
+                Console.WriteLine("Заметка удалена.");
+            } 
+            else
+            {
+                Console.WriteLine("Неверный номер.");
+            }
         }
     }
 }
