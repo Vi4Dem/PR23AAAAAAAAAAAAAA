@@ -18,7 +18,7 @@ namespace NekiyeNotess
                 {
                     ListNotes();
                 }
-                else if (choice == "3")
+                else if (choice == "0")
                 {
                     break;
                 }
