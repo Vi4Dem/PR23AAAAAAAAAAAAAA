@@ -10,6 +10,7 @@ namespace NekiyeNotess
         {
             while (true)
             {
+                //ошибк
                 Console.WriteLine("1. Добавить заметку.");
                 Console.WriteLine("2. Показать заметки");
                 Console.WriteLine("3. Удалить заметку.");
